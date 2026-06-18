@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 Nghị Định Xây Dựng 2026</title>
+<style>
+  :root {
+    --nd193: #7c3aed;
+    --nd206: #0ea5e9;
+    --nd207: #10b981;
+    --nd209: #f59e0b;
+    --nd210: #ef4444;
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface2: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(15,23,42,0.95); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex; align-items: center; gap: 8px; height: 56px;
+  }
+  nav .logo { font-weight: 700; font-size: 15px; color: var(--text); margin-right: 16px; white-space: nowrap; }
+  nav .nav-btn {
+    padding: 6px 14px; border-radius: 6px; border: none; cursor: pointer;
+    font-size: 13px; font-weight: 500; transition: all .15s; background: transparent;
+    color: var(--muted); white-space: nowrap;
+  }
+  nav .nav-btn:hover { color: var(--text); background: var(--surface); }
+  nav .nav-btn.active { color: var(--text); background: var(--surface2); }
+  nav .nd-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+  nav .spacer { flex: 1; }
+  nav .badge { font-size: 11px; background: var(--surface2); color: var(--muted); padding: 3px 8px; border-radius: 20px; }
+  .atax-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+  .atax-logo svg { height: 40px; width: auto; border-radius: 4px; }
+  .atax-author { font-size: 11px; color: var(--muted); line-height: 1.3; border-left: 1px solid var(--border); padding-left: 12px; }
+  .atax-author span { display: block; font-weight: 600; color: var(--text); font-size: 12px; }
+
+  /* VIEWS */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* HERO */
+  .hero { padding: 48px 24px 24px; max-width: 1100px; margin: 0 auto; }
+  .hero h1 { font-size: 32px; font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
+  .hero h1 span { background: linear-gradient(135deg, #0ea5e9, #7c3aed); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero p { color: var(--muted); font-size: 15px; margin-bottom: 32px; }
+
+  /* LIFECYCLE */
+  .lifecycle { max-width: 1100px; margin: 0 auto 40px; padding: 0 24px; }
+  .lifecycle h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 16px; }
+  .lifecycle-flow {
+    display: flex; align-items: stretch; gap: 0;
+    background: var(--surface); border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .lc-step {
+    flex: 1; padding: 20px 16px; cursor: pointer; transition: all .15s;
+    position: relative; border-right: 1px solid var(--border);
+  }
+  .lc-step:last-child { border-right: none; }
+  .lc-step:hover { background: var(--surface2); }
+  .lc-step .lc-num { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .lc-step .lc-badge {
+    display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px;
+    border-radius: 4px; color: #fff; margin-bottom: 8px;
+  }
+  .lc-step .lc-title { font-size: 13px; font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
+  .lc-step .lc-sub { font-size: 11px; color: var(--muted); line-height: 1.4; }
+  .lc-arrow {
+    position: absolute; right: -10px; top: 50%; transform: translateY(-50%);
+    width: 20px; height: 20px; z-index: 2;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: var(--muted);
+  }
+
+  /* CARDS GRID */
+  .cards-grid { max-width: 1100px; margin: 0 auto; padding: 0 24px 48px; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface); border-radius: 12px; border: 1px solid var(--border);
+    overflow: hidden; cursor: pointer; transition: all .2s;
+  }
+  .card:hover { transform: translateY(-2px); border-color: var(--card-color); box-shadow: 0 8px 32px rgba(0,0,0,.3); }
+  .card-header { padding: 20px 20px 16px; border-bottom: 1px solid var(--border); }
+  .card-nd { font-size: 11px; font-weight: 700; letter-spacing: .05em; padding: 3px 8px; border-radius: 4px; color: #fff; display: inline-block; margin-bottom: 10px; }
+  .card-title { font-size: 16px; font-weight: 700; line-height: 1.3; margin-bottom: 6px; }
+  .card-date { font-size: 12px; color: var(--muted); }
+  .card-body { padding: 16px 20px; }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tag { font-size: 11px; padding: 3px 8px; border-radius: 4px; border: 1px solid; }
+  .card-points { list-style: none; }
+  .card-points li { font-size: 13px; color: var(--muted); padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,.05); display: flex; gap: 8px; align-items: baseline; }
+  .card-points li:last-child { border-bottom: none; }
+  .card-points li::before { content: '→'; color: var(--card-color); flex-shrink: 0; }
+  .card-footer { padding: 12px 20px; background: rgba(0,0,0,.15); display: flex; justify-content: space-between; align-items: center; }
+  .card-footer .eff { font-size: 11px; color: var(--muted); }
+  .card-footer .eff span { color: var(--text); font-weight: 600; }
+  .read-more { font-size: 12px; color: var(--card-color); font-weight: 600; }
+
+  /* DETAIL VIEW */
+  .detail-header {
+    padding: 32px 24px 0; max-width: 1100px; margin: 0 auto;
+  }
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 13px;
+    color: var(--muted); background: var(--surface); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 6px; cursor: pointer; margin-bottom: 24px;
+    transition: all .15s; border: none;
+  }
+  .back-btn:hover { color: var(--text); background: var(--surface2); }
+  .detail-title-row { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 8px; flex-wrap: wrap; }
+  .detail-nd-badge { font-size: 14px; font-weight: 700; padding: 4px 12px; border-radius: 6px; color: #fff; white-space: nowrap; }
+  .detail-title { font-size: 26px; font-weight: 800; line-height: 1.2; }
+  .detail-meta { display: flex; gap: 20px; margin-bottom: 32px; flex-wrap: wrap; }
+  .meta-item { font-size: 13px; color: var(--muted); }
+  .meta-item strong { color: var(--text); }
+
+  /* TABS */
+  .tabs-wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 24px; overflow-x: auto; }
+  .tab-btn {
+    padding: 10px 16px; font-size: 13px; font-weight: 500; border: none;
+    background: transparent; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent;
+    margin-bottom: -1px; transition: all .15s; white-space: nowrap;
+  }
+  .tab-btn.active { color: var(--text); border-bottom-color: var(--accent); }
+  .tab-btn:hover { color: var(--text); }
+  .tab-content { display: none; padding-bottom: 48px; }
+  .tab-content.active { display: block; }
+
+  /* CONTENT SECTIONS */
+  .section { background: var(--surface); border-radius: 10px; border: 1px solid var(--border); margin-bottom: 16px; overflow: hidden; }
+  .section-header {
+    padding: 14px 18px; cursor: pointer; display: flex; justify-content: space-between;
+    align-items: center; transition: background .15s;
+  }
+  .section-header:hover { background: var(--surface2); }
+  .section-title { font-size: 14px; font-weight: 600; }
+  .section-toggle { color: var(--muted); font-size: 12px; transition: transform .2s; }
+  .section.open .section-toggle { transform: rotate(180deg); }
+  .section-body { display: none; padding: 0 18px 16px; border-top: 1px solid var(--border); }
+  .section.open .section-body { display: block; }
+  .section-body p { font-size: 13px; color: var(--muted); line-height: 1.7; margin-top: 12px; }
+  .section-body ul { margin-top: 10px; padding-left: 16px; }
+  .section-body ul li { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .section-body strong { color: var(--text); }
+
+  /* KEY POINTS */
+  .key-points { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .key-point {
+    background: var(--surface); border-radius: 10px; padding: 16px;
+    border-left: 3px solid var(--accent); border: 1px solid var(--border);
+    border-left-width: 3px;
+  }
+  .key-point-label { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 6px; }
+  .key-point-value { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.3; }
+  .key-point-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* REFS */
+  .refs-section { margin-bottom: 24px; }
+  .refs-title { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; }
+  .refs-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  .ref-chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px; border-radius: 8px; cursor: pointer;
+    font-size: 12px; font-weight: 600; border: 1px solid;
+    transition: all .15s; color: #fff;
+  }
+  .ref-chip:hover { opacity: .8; transform: scale(1.02); }
+  .ref-chip .ref-arrow { font-size: 10px; }
+
+  /* TABLE */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  .data-table th { text-align: left; padding: 10px 12px; background: var(--surface2); color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+  .data-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--text); }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: rgba(255,255,255,.03); }
+  .highlight { color: var(--accent); font-weight: 600; }
+
+  /* OVERVIEW grid */
+  .overview-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-bottom: 32px; }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .stat-num { font-size: 28px; font-weight: 800; line-height: 1; margin-bottom: 4px; }
+  .stat-label { font-size: 12px; color: var(--muted); }
+
+  /* COMPARE */
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .compare-table th { padding: 12px 14px; font-weight: 700; font-size: 12px; border-bottom: 2px solid var(--border); }
+  .compare-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table .row-label { color: var(--muted); font-weight: 600; font-size: 12px; background: var(--surface); }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .lifecycle-flow { flex-direction: column; }
+    .lc-step { border-right: none; border-bottom: 1px solid var(--border); }
+    .lc-step:last-child { border-bottom: none; }
+    .lc-arrow { display: none; }
+    nav .badge { display: none; }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <!-- ATAX Audit Logo (white bg, red striped ATAX, navy double line, red Audit) -->
+  <div class="atax-logo">
+    <svg viewBox="0 0 160 56" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Horizontal white stripes over red — simulates the line pattern in the logo -->
+        <pattern id="hstripe" patternUnits="userSpaceOnUse" width="200" height="5.2">
+          <rect width="200" height="5.2" fill="#cc0000"/>
+          <rect y="3.4" width="200" height="1.8" fill="#ffffff"/>
+        </pattern>
+        <!-- Mask for ATAX letters -->
+        <mask id="mx">
+          <text x="4" y="30" font-family="Arial Black,Impact,Arial,sans-serif"
+            font-weight="900" font-size="32" fill="white" letter-spacing="-0.5">ATAX</text>
+        </mask>
+        <!-- Mask for Audit letters -->
+        <mask id="ma">
+          <text x="80" y="53" font-family="Arial Black,Impact,Arial,sans-serif"
+            font-weight="900" font-size="19" fill="white" text-anchor="middle"
+            font-style="italic">Audit</text>
+        </mask>
+      </defs>
+
+      <!-- White background -->
+      <rect width="160" height="56" fill="#ffffff"/>
+
+      <!-- ATAX: red base then white stripe mask -->
+      <rect width="160" height="56" fill="url(#hstripe)" mask="url(#mx)"/>
+
+      <!-- Separator: thick navy double line -->
+      <rect x="0" y="33" width="160" height="3.5" fill="#00008b"/>
+      <rect x="0" y="37.5" width="160" height="1.5" fill="#0000cd"/>
+
+      <!-- Audit text: solid red -->
+      <rect width="160" height="56" fill="#cc0000" mask="url(#ma)"/>
+    </svg>
+  </div>
+  <div class="atax-author">
+    Tác giả<span>Nghĩa Bùi</span>
+  </div>
+  <div style="width:1px;height:28px;background:var(--border);margin:0 6px"></div>
+  <button class="nav-btn active" onclick="showView('overview')">Tổng quan</button>
+  <button class="nav-btn" onclick="showView('lifecycle')">Vòng đời dự án</button>
+  <button class="nav-btn" onclick="showView('compare')">So sánh</button>
+  <div class="spacer"></div>
+  <span class="badge">Hiệu lực 01/07/2026</span>
+</nav>
+
+<!-- OVERVIEW VIEW -->
+<div id="view-overview" class="view active">
+  <div class="hero">
+    <h1>5 Nghị Định <span>Xây Dựng 2026</span></h1>
+    <p>Ban hành tháng 6/2026 · Hiệu lực từ 01/07/2026 · Hướng dẫn Luật Xây dựng số 135/2025/QH15</p>
+
+    <div class="overview-stats">
+      <div class="stat-card">
+        <div class="stat-num" style="color:#0ea5e9">5</div>
+        <div class="stat-label">Nghị định ban hành</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:#10b981">01/7</div>
+        <div class="stat-label">Ngày hiệu lực 2026</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:#f59e0b">135</div>
+        <div class="stat-label">Luật Xây dựng QH15</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:#ef4444">2+</div>
+        <div class="stat-label">NĐ cũ bị thay thế</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lifecycle">
+    <h2>Vị trí trong vòng đời dự án</h2>
+    <div class="lifecycle-flow">
+      <div class="lc-step" onclick="showDetail('nd206')" style="--card-color:var(--nd206)">
+        <div class="lc-num">Bước 1</div>
+        <div class="lc-badge" style="background:var(--nd206)">NĐ 206</div>
+        <div class="lc-title">Lập & duyệt chi phí</div>
+        <div class="lc-sub">TMĐT, dự toán, định mức, giá xây dựng</div>
+        <div class="lc-arrow">›</div>
+      </div>
+      <div class="lc-step" onclick="showDetail('nd210')" style="--card-color:var(--nd210)">
+        <div class="lc-num">Bước 2</div>
+        <div class="lc-badge" style="background:var(--nd210)">NĐ 210</div>
+        <div class="lc-title">Ký hợp đồng</div>
+        <div class="lc-sub">Loại hợp đồng, giá, tạm ứng, bảo lãnh</div>
+        <div class="lc-arrow">›</div>
+      </div>
+      <div class="lc-step" onclick="showDetail('nd209')" style="--card-color:var(--nd209)">
+        <div class="lc-num">Bước 3</div>
+        <div class="lc-badge" style="background:var(--nd209)">NĐ 209</div>
+        <div class="lc-title">Vật liệu xây dựng</div>
+        <div class="lc-sub">Chất lượng, vật liệu xanh, kiểm soát rủi ro</div>
+        <div class="lc-arrow">›</div>
+      </div>
+      <div class="lc-step" onclick="showDetail('nd207')" style="--card-color:var(--nd207)">
+        <div class="lc-num">Bước 4</div>
+        <div class="lc-badge" style="background:var(--nd207)">NĐ 207</div>
+        <div class="lc-title">Thi công & chất lượng</div>
+        <div class="lc-sub">Giám sát, nghiệm thu, an toàn, bảo trì</div>
+        <div class="lc-arrow">›</div>
+      </div>
+      <div class="lc-step" onclick="showDetail('nd193')" style="--card-color:var(--nd193)">
+        <div class="lc-num">Bước 5</div>
+        <div class="lc-badge" style="background:var(--nd193)">NĐ 193</div>
+        <div class="lc-title">Quyết toán vốn</div>
+        <div class="lc-sub">Thẩm tra, phê duyệt quyết toán, tất toán</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- NĐ 206 -->
+    <div class="card" onclick="showDetail('nd206')" style="--card-color:var(--nd206)">
+      <div class="card-header">
+        <div class="card-nd" style="background:var(--nd206)">NĐ 206/2026/NĐ-CP</div>
+        <div class="card-title">Quản lý chi phí đầu tư xây dựng</div>
+        <div class="card-date">Ban hành 15/06/2026 · PTT Phạm Gia Túc</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag" style="color:var(--nd206);border-color:var(--nd206)">TMĐT</span>
+          <span class="tag" style="color:var(--nd206);border-color:var(--nd206)">Dự toán</span>
+          <span class="tag" style="color:var(--nd206);border-color:var(--nd206)">Định mức</span>
+          <span class="tag" style="color:var(--nd206);border-color:var(--nd206)">Đầu tư công</span>
+        </div>
+        <ul class="card-points">
+          <li>TMĐT phê duyệt là <strong>chi phí tối đa</strong></li>
+          <li>Miễn thẩm định dự toán với hợp đồng <strong>EPC/EC/EP</strong></li>
+          <li>Cho phép tham khảo <strong>giá & định mức nước ngoài</strong></li>
+          <li>Phân cấp định mức 3 tầng: Bộ XD → Bộ ngành → Tỉnh</li>
+        </ul>
+      </div>
+      <div class="card-footer">
+        <div class="eff">Hiệu lực: <span>01/07/2026</span></div>
+        <div class="read-more">Xem chi tiết →</div>
+      </div>
+    </div>
+
+    <!-- NĐ 207 -->
+    <div class="card" onclick="showDetail('nd207')" style="--card-color:var(--nd207)">
+      <div class="card-header">
+        <div class="card-nd" style="background:var(--nd207)">NĐ 207/2026/NĐ-CP</div>
+        <div class="card-title">Quản lý chất lượng thi công xây dựng</div>
+        <div class="card-date">Ban hành 15/06/2026 · PTT Phạm Gia Túc</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag" style="color:var(--nd207);border-color:var(--nd207)">Chất lượng</span>
+          <span class="tag" style="color:var(--nd207);border-color:var(--nd207)">An toàn</span>
+          <span class="tag" style="color:var(--nd207);border-color:var(--nd207)">BIM</span>
+          <span class="tag" style="color:var(--nd207);border-color:var(--nd207)">Bảo trì</span>
+        </div>
+        <ul class="card-points">
+          <li>Phân nhóm <strong>nhà ở riêng lẻ</strong> theo 3 cấp yêu cầu</li>
+          <li>Chính thức hợp pháp hóa <strong>BIM & hồ sơ điện tử</strong></li>
+          <li>Thông báo khởi công qua <strong>dịch vụ trực tuyến</strong></li>
+          <li>Phân định rõ trách nhiệm EPC, PPP trong giám sát</li>
+        </ul>
+      </div>
+      <div class="card-footer">
+        <div class="eff">Hiệu lực: <span>01/07/2026</span></div>
+        <div class="read-more">Xem chi tiết →</div>
+      </div>
+    </div>
+
+    <!-- NĐ 209 -->
+    <div class="card" onclick="showDetail('nd209')" style="--card-color:var(--nd209)">
+      <div class="card-header">
+        <div class="card-nd" style="background:var(--nd209)">NĐ 209/2026/NĐ-CP</div>
+        <div class="card-title">Quản lý vật liệu xây dựng</div>
+        <div class="card-date">Ban hành 15/06/2026 · PTT Phạm Gia Túc</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag" style="color:var(--nd209);border-color:var(--nd209)">Vật liệu xanh</span>
+          <span class="tag" style="color:var(--nd209);border-color:var(--nd209)">Tái chế</span>
+          <span class="tag" style="color:var(--nd209);border-color:var(--nd209)">Hợp quy</span>
+        </div>
+        <ul class="card-points">
+          <li>Định nghĩa pháp lý: <strong>vật liệu xanh, nhẹ, thông minh, tái chế</strong></li>
+          <li>Từ 01/7/2027: ưu tiên vật liệu xanh và <strong>nội địa hóa</strong></li>
+          <li>Phân loại chất lượng theo <strong>mức độ rủi ro</strong></li>
+          <li>Khuyến khích dùng <strong>chất thải</strong> làm nguyên liệu</li>
+        </ul>
+      </div>
+      <div class="card-footer">
+        <div class="eff">Hiệu lực: <span>01/07/2026</span> <span style="color:var(--nd209)">(một số nội dung: 01/07/2027)</span></div>
+        <div class="read-more">Xem chi tiết →</div>
+      </div>
+    </div>
+
+    <!-- NĐ 210 -->
+    <div class="card" onclick="showDetail('nd210')" style="--card-color:var(--nd210)">
+      <div class="card-header">
+        <div class="card-nd" style="background:var(--nd210)">NĐ 210/2026/NĐ-CP</div>
+        <div class="card-title">Hợp đồng xây dựng</div>
+        <div class="card-date">Ban hành 15/06/2026 · PTT Phạm Gia Túc</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag" style="color:var(--nd210);border-color:var(--nd210)">Hợp đồng</span>
+          <span class="tag" style="color:var(--nd210);border-color:var(--nd210)">Tạm ứng</span>
+          <span class="tag" style="color:var(--nd210);border-color:var(--nd210)">EPC</span>
+          <span class="tag" style="color:var(--nd210);border-color:var(--nd210)">PPP</span>
+        </div>
+        <ul class="card-points">
+          <li>Hình thức giá mới: <strong>kết quả đầu ra</strong> (output-based)</li>
+          <li>Hợp đồng điện tử được <strong>chính thức công nhận</strong></li>
+          <li>Tạm ứng tối thiểu 10–20%, tối đa <strong>30%</strong> giá HĐ</li>
+          <li>Trả lời kiến nghị trong <strong>07 ngày làm việc</strong></li>
+        </ul>
+      </div>
+      <div class="card-footer">
+        <div class="eff">Hiệu lực: <span>01/07/2026</span></div>
+        <div class="read-more">Xem chi tiết →</div>
+      </div>
+    </div>
+
+    <!-- NĐ 193 -->
+    <div class="card" onclick="showDetail('nd193')" style="--card-color:var(--nd193)">
+      <div class="card-header">
+        <div class="card-nd" style="background:var(--nd193)">NĐ 193/2026/NĐ-CP</div>
+        <div class="card-title">Quyết toán vốn đầu tư dự án</div>
+        <div class="card-date">Ban hành 01/06/2026 · PTT Nguyễn Văn Thắng</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag" style="color:var(--nd193);border-color:var(--nd193)">Quyết toán</span>
+          <span class="tag" style="color:var(--nd193);border-color:var(--nd193)">Thẩm tra</span>
+          <span class="tag" style="color:var(--nd193);border-color:var(--nd193)">Kiểm toán</span>
+        </div>
+        <ul class="card-points">
+          <li>Quyết toán không cần <strong>chữ ký nhà thầu</strong> nếu nhà thầu không hợp tác</li>
+          <li>Rút gọn thủ tục cho <strong>dự án chuyển đổi số quốc gia</strong></li>
+          <li>Tích hợp kết quả <strong>Kiểm toán Nhà nước</strong> thay kiểm toán độc lập</li>
+          <li>Công nợ phải giải quyết trong <strong>6 tháng</strong> sau phê duyệt</li>
+        </ul>
+      </div>
+      <div class="card-footer">
+        <div class="eff">Hiệu lực: <span>01/07/2026</span></div>
+        <div class="read-more">Xem chi tiết →</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- LIFECYCLE VIEW -->
+<div id="view-lifecycle" class="view">
+  <div style="max-width:900px;margin:0 auto;padding:40px 24px">
+    <h2 style="font-size:22px;font-weight:800;margin-bottom:8px">Vòng đời dự án xây dựng sử dụng vốn Nhà nước</h2>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:32px">Mỗi nghị định điều chỉnh một giai đoạn trong vòng đời dự án. Nhấn vào mỗi giai đoạn để xem chi tiết.</p>
+
+    <div style="position:relative">
+      <!-- Timeline line -->
+      <div style="position:absolute;left:28px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--nd206),var(--nd210),var(--nd209),var(--nd207),var(--nd193))"></div>
+
+      <!-- Step 1 -->
+      <div style="display:flex;gap:20px;margin-bottom:24px;cursor:pointer" onclick="showDetail('nd206')">
+        <div style="flex-shrink:0;width:58px;height:58px;border-radius:50%;background:var(--nd206);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff;border:3px solid var(--bg);position:relative;z-index:1">206</div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--nd206);border-radius:10px;padding:16px 18px;flex:1;transition:all .15s" onmouseover="this.style.background='var(--surface2)'" onmouseout="this.style.background='var(--surface)'">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+            <div style="font-weight:700;font-size:15px">Lập, thẩm định & phê duyệt chi phí</div>
+            <div style="font-size:11px;color:var(--nd206);font-weight:600">NĐ 206</div>
+          </div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Xác định Tổng mức đầu tư (TMĐT), dự toán xây dựng, hệ thống định mức & giá. Đây là giai đoạn đặt nền tảng tài chính cho toàn bộ dự án.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span style="font-size:11px;background:rgba(14,165,233,.15);color:var(--nd206);padding:3px 8px;border-radius:4px">TMĐT = chi phí tối đa</span>
+            <span style="font-size:11px;background:rgba(14,165,233,.15);color:var(--nd206);padding:3px 8px;border-radius:4px">Miễn thẩm định với EPC</span>
+            <span style="font-size:11px;background:rgba(14,165,233,.15);color:var(--nd206);padding:3px 8px;border-radius:4px">Định mức 3 cấp</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div style="display:flex;gap:20px;margin-bottom:24px;cursor:pointer" onclick="showDetail('nd210')">
+        <div style="flex-shrink:0;width:58px;height:58px;border-radius:50%;background:var(--nd210);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff;border:3px solid var(--bg);position:relative;z-index:1">210</div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--nd210);border-radius:10px;padding:16px 18px;flex:1;transition:all .15s" onmouseover="this.style.background='var(--surface2)'" onmouseout="this.style.background='var(--surface)'">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+            <div style="font-weight:700;font-size:15px">Đàm phán & ký kết hợp đồng</div>
+            <div style="font-size:11px;color:var(--nd210);font-weight:600">NĐ 210</div>
+          </div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Quy định loại hợp đồng, hình thức giá, mức tạm ứng, bảo lãnh, quyền và nghĩa vụ các bên. Liên kết chặt với kết quả dự toán từ NĐ 206.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span style="font-size:11px;background:rgba(239,68,68,.15);color:var(--nd210);padding:3px 8px;border-radius:4px">Giá kết quả đầu ra</span>
+            <span style="font-size:11px;background:rgba(239,68,68,.15);color:var(--nd210);padding:3px 8px;border-radius:4px">Tạm ứng 10–30%</span>
+            <span style="font-size:11px;background:rgba(239,68,68,.15);color:var(--nd210);padding:3px 8px;border-radius:4px">HĐ điện tử</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div style="display:flex;gap:20px;margin-bottom:24px;cursor:pointer" onclick="showDetail('nd209')">
+        <div style="flex-shrink:0;width:58px;height:58px;border-radius:50%;background:var(--nd209);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff;border:3px solid var(--bg);position:relative;z-index:1">209</div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--nd209);border-radius:10px;padding:16px 18px;flex:1;transition:all .15s" onmouseover="this.style.background='var(--surface2)'" onmouseout="this.style.background='var(--surface)'">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+            <div style="font-weight:700;font-size:15px">Cung cấp & kiểm soát vật liệu</div>
+            <div style="font-size:11px;color:var(--nd209);font-weight:600">NĐ 209</div>
+          </div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Quản lý chất lượng vật liệu theo mức độ rủi ro, thúc đẩy vật liệu xanh và tái chế. Liên kết với NĐ 207 về nghiệm thu vật liệu tại công trường.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span style="font-size:11px;background:rgba(245,158,11,.15);color:var(--nd209);padding:3px 8px;border-radius:4px">Vật liệu xanh</span>
+            <span style="font-size:11px;background:rgba(245,158,11,.15);color:var(--nd209);padding:3px 8px;border-radius:4px">Phân loại rủi ro</span>
+            <span style="font-size:11px;background:rgba(245,158,11,.15);color:var(--nd209);padding:3px 8px;border-radius:4px">Ưu tiên nội địa (2027)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div style="display:flex;gap:20px;margin-bottom:24px;cursor:pointer" onclick="showDetail('nd207')">
+        <div style="flex-shrink:0;width:58px;height:58px;border-radius:50%;background:var(--nd207);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff;border:3px solid var(--bg);position:relative;z-index:1">207</div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--nd207);border-radius:10px;padding:16px 18px;flex:1;transition:all .15s" onmouseover="this.style.background='var(--surface2)'" onmouseout="this.style.background='var(--surface)'">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+            <div style="font-weight:700;font-size:15px">Thi công, giám sát & bảo trì</div>
+            <div style="font-size:11px;color:var(--nd207);font-weight:600">NĐ 207</div>
+          </div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Kiểm soát chất lượng thi công, nghiệm thu, xử lý sự cố và bảo trì suốt vòng đời công trình. Liên kết với NĐ 209 (vật liệu) và NĐ 193 (hồ sơ quyết toán).</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span style="font-size:11px;background:rgba(16,185,129,.15);color:var(--nd207);padding:3px 8px;border-radius:4px">BIM hợp pháp</span>
+            <span style="font-size:11px;background:rgba(16,185,129,.15);color:var(--nd207);padding:3px 8px;border-radius:4px">Nhà ở 3 nhóm</span>
+            <span style="font-size:11px;background:rgba(16,185,129,.15);color:var(--nd207);padding:3px 8px;border-radius:4px">CSDL quốc gia</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div style="display:flex;gap:20px;margin-bottom:24px;cursor:pointer" onclick="showDetail('nd193')">
+        <div style="flex-shrink:0;width:58px;height:58px;border-radius:50%;background:var(--nd193);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff;border:3px solid var(--bg);position:relative;z-index:1">193</div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--nd193);border-radius:10px;padding:16px 18px;flex:1;transition:all .15s" onmouseover="this.style.background='var(--surface2)'" onmouseout="this.style.background='var(--surface)'">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+            <div style="font-weight:700;font-size:15px">Quyết toán & tất toán vốn</div>
+            <div style="font-size:11px;color:var(--nd193);font-weight:600">NĐ 193</div>
+          </div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Thẩm tra, phê duyệt quyết toán toàn bộ vốn đầu tư. Đây là bước khép lại tài chính dự án, liên kết dữ liệu từ tất cả 4 nghị định trước.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span style="font-size:11px;background:rgba(124,58,237,.15);color:var(--nd193);padding:3px 8px;border-radius:4px">Không cần chữ ký NT</span>
+            <span style="font-size:11px;background:rgba(124,58,237,.15);color:var(--nd193);padding:3px 8px;border-radius:4px">6 tháng tất toán</span>
+            <span style="font-size:11px;background:rgba(124,58,237,.15);color:var(--nd193);padding:3px 8px;border-radius:4px">Rút gọn CĐS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPARE VIEW -->
+<div id="view-compare" class="view">
+  <div style="max-width:1100px;margin:0 auto;padding:40px 24px 60px">
+    <h2 style="font-size:22px;font-weight:800;margin-bottom:8px">So sánh nhanh 5 Nghị định</h2>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:28px">Các điểm quan trọng cần nhớ theo từng nghị định</p>
+
+    <div style="overflow-x:auto">
+    <table class="compare-table" style="background:var(--surface);border-radius:12px;overflow:hidden;border:1px solid var(--border);width:100%;min-width:780px">
+      <thead>
+        <tr>
+          <th class="row-label" style="width:160px;border-right:1px solid var(--border)">Tiêu chí</th>
+          <th style="color:var(--nd206)">NĐ 206<br><span style="font-weight:400;font-size:11px;color:var(--muted)">Chi phí</span></th>
+          <th style="color:var(--nd207)">NĐ 207<br><span style="font-weight:400;font-size:11px;color:var(--muted)">Chất lượng</span></th>
+          <th style="color:var(--nd209)">NĐ 209<br><span style="font-weight:400;font-size:11px;color:var(--muted)">Vật liệu</span></th>
+          <th style="color:var(--nd210)">NĐ 210<br><span style="font-weight:400;font-size:11px;color:var(--muted)">Hợp đồng</span></th>
+          <th style="color:var(--nd193)">NĐ 193<br><span style="font-weight:400;font-size:11px;color:var(--muted)">Quyết toán</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="row-label" style="border-right:1px solid var(--border)">Đối tượng chính</td>
+          <td>Dự án đầu tư công, PPP</td>
+          <td>Tất cả công trình XD trên lãnh thổ VN</td>
+          <td>Tổ chức, cá nhân trong lĩnh vực VLXD</td>
+          <td>Bên giao thầu & bên nhận thầu</td>
+          <td>Dự án vốn NN hoàn thành hoặc dừng</td>
+        </tr>
+        <tr>
+          <td class="row-label" style="border-right:1px solid var(--border)">Ngày hiệu lực</td>
+          <td class="highlight" style="--accent:var(--nd206)">01/07/2026</td>
+          <td class="highlight" style="--accent:var(--nd207)">01/07/2026</td>
+          <td><span style="color:var(--nd209);font-weight:600">01/07/2026</span><br><small style="color:var(--muted)">Điều 13K2: 01/07/2027</small></td>
+          <td class="highlight" style="--accent:var(--nd210)">01/07/2026</td>
+          <td class="highlight" style="--accent:var(--nd193)">01/07/2026</td>
+        </tr>
+        <tr>
+          <td class="row-label" style="border-right:1px solid var(--border)">Quy định nổi bật #1</td>
+          <td>TMĐT = chi phí tối đa</td>
+          <td>Nhà ở riêng lẻ 3 nhóm</td>
+          <td>Ưu tiên vật liệu xanh (2027)</td>
+          <td>Giá kết quả đầu ra</td>
+          <td>QT không cần chữ ký NT</td>
+        </tr>
+        <tr>
+          <td class="row-label" style="border-right:1px solid var(--border)">Quy định nổi bật #2</td>
+          <td>Miễn thẩm định dự toán EPC</td>
+          <td>BIM & hồ sơ điện tử hợp pháp</td>
+          <td>VLXD phân loại theo rủi ro</td>
+          <td>Tạm ứng tối thiểu 10–20%</td>
+          <td>Rút gọn QT dự án CĐS</td>
+        </tr>
+        <tr>
+          <td class="row-label" style="border-right:1px solid var(--border)">Công nghệ số</td>
+          <td>CSDL quốc gia XD</td>
+          <td>BIM, hồ sơ điện tử, khởi công online</td>
+          <td>—</td>
+          <td>Hợp đồng điện tử</td>
+          <td>Ưu tiên dự án CĐS QG</td>
+        </tr>
+        <tr>
+          <td class="row-label" style="border-right:1px solid var(--border)">Phân cấp</td>
+          <td>Định mức: Bộ XD → Bộ ngành → Tỉnh</td>
+          <td>Giám định: Tỉnh → Bộ → Thủ tướng</td>
+          <td>Chiến lược: TW; Kế hoạch: Tỉnh</td>
+          <td>Người QĐ ĐT phê duyệt tạm ứng >30%</td>
+          <td>Phê duyệt QT theo cấp QĐ ĐT</td>
+        </tr>
+        <tr>
+          <td class="row-label" style="border-right:1px solid var(--border)">Hợp đồng EPC/PPP</td>
+          <td>Miễn thẩm định dự toán</td>
+          <td>Phân định rõ trách nhiệm giám sát</td>
+          <td>Quy định cung ứng VLXD theo HĐ</td>
+          <td>Điều kiện riêng cho EPC, chìa khóa</td>
+          <td>QT theo NĐ 193, trừ quy định riêng</td>
+        </tr>
+        <tr>
+          <td class="row-label" style="border-right:1px solid var(--border)">Thời hạn xử lý</td>
+          <td>—</td>
+          <td>07 ngày trả lời kiến nghị</td>
+          <td>—</td>
+          <td>07 ngày làm việc trả lời</td>
+          <td>4–9 tháng lập + 2–4 tháng thẩm tra</td>
+        </tr>
+        <tr>
+          <td class="row-label" style="border-right:1px solid var(--border)">Thay thế NĐ cũ</td>
+          <td>Các quy định chi phí cũ</td>
+          <td>NĐ 06/2021 (chất lượng)</td>
+          <td>NĐ 09/2021 (VLXD)</td>
+          <td>NĐ 37/2015 (hợp đồng)</td>
+          <td>NĐ 254/2025, 88/2025, 358/2025</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div style="margin-top:24px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px">
+      <div style="font-size:14px;font-weight:700;margin-bottom:16px">Mạng lưới liên kết giữa các nghị định</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;font-size:13px;color:var(--muted)">
+        <div style="padding:10px;background:rgba(14,165,233,.08);border-left:3px solid var(--nd206);border-radius:6px">
+          <strong style="color:var(--nd206)">NĐ 206 → NĐ 210:</strong> Dự toán được duyệt là cơ sở xác định giá gói thầu trong hợp đồng
+        </div>
+        <div style="padding:10px;background:rgba(239,68,68,.08);border-left:3px solid var(--nd210);border-radius:6px">
+          <strong style="color:var(--nd210)">NĐ 210 → NĐ 193:</strong> Hồ sơ hợp đồng và thanh toán là căn cứ lập báo cáo quyết toán
+        </div>
+        <div style="padding:10px;background:rgba(245,158,11,.08);border-left:3px solid var(--nd209);border-radius:6px">
+          <strong style="color:var(--nd209)">NĐ 209 → NĐ 207:</strong> Yêu cầu chất lượng & hợp quy VLXD được kiểm soát trong quá trình thi công
+        </div>
+        <div style="padding:10px;background:rgba(16,185,129,.08);border-left:3px solid var(--nd207);border-radius:6px">
+          <strong style="color:var(--nd207)">NĐ 207 → NĐ 193:</strong> Hồ sơ hoàn thành công trình là tài liệu bắt buộc trong hồ sơ quyết toán
+        </div>
+        <div style="padding:10px;background:rgba(124,58,237,.08);border-left:3px solid var(--nd193);border-radius:6px">
+          <strong style="color:var(--nd193)">NĐ 193 ← NĐ 206:</strong> TMĐT phê duyệt là giới hạn trên của vốn đầu tư được quyết toán
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL VIEW -->
+<div id="view-detail" class="view">
+  <div class="detail-header" id="detail-header"></div>
+  <div class="tabs-wrap">
+    <div class="tabs" id="detail-tabs"></div>
+    <div id="detail-contents"></div>
+  </div>
+</div>
+
+<script>
+const DECREES = {
+  nd193: {
+    color: 'var(--nd193)',
+    code: 'NĐ 193/2026/NĐ-CP',
+    title: 'Quyết toán vốn đầu tư dự án',
+    date: '01/06/2026',
+    signer: 'PTT Nguyễn Văn Thắng',
+    effective: '01/07/2026',
+    replaces: 'Nghị định 254/2025, 88/2025, 358/2025',
+    refs: ['nd206','nd207','nd210'],
+    tabs: [
+      {
+        label: 'Phạm vi & Đối tượng',
+        content: `
+          <div class="key-points">
+            <div class="key-point" style="border-left-color:var(--nd193)">
+              <div class="key-point-label">Áp dụng cho</div>
+              <div class="key-point-value">Vốn đầu tư công & NSNN</div>
+              <div class="key-point-sub">Sau khi hoàn thành hoặc dừng thực hiện</div>
+            </div>
+            <div class="key-point" style="border-left-color:var(--nd193)">
+              <div class="key-point-label">Dự án ODA/vay ưu đãi</div>
+              <div class="key-point-value">Ưu tiên Điều ước quốc tế</div>
+              <div class="key-point-sub">Nếu không có quy định riêng → áp dụng NĐ này</div>
+            </div>
+            <div class="key-point" style="border-left-color:var(--nd193)">
+              <div class="key-point-label">Bộ Quốc phòng / Công an</div>
+              <div class="key-point-value">Bộ trưởng quy định riêng</div>
+              <div class="key-point-sub">Với dự án thuộc danh mục bí mật Nhà nước</div>
+            </div>
+          </div>
+          <div class="section open">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">Chi phí hợp pháp được quyết toán</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <p><strong>Vốn đầu tư được quyết toán</strong> là toàn bộ chi phí hợp pháp đã thực hiện trong phạm vi dự án/dự toán được duyệt, bao gồm:</p>
+              <ul>
+                <li>Chi phí bồi thường, hỗ trợ, tái định cư</li>
+                <li>Chi phí xây dựng, thiết bị, tư vấn, quản lý dự án</li>
+                <li>Chi phí bảo hiểm, phí, lệ phí</li>
+                <li>Chi phí thẩm tra, phê duyệt quyết toán</li>
+              </ul>
+              <p><strong>Phải nằm trong giới hạn TMĐT được duyệt</strong> theo NĐ 206.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        label: 'Thẩm quyền & Quy trình',
+        content: `
+          <table class="data-table">
+            <thead><tr><th>Loại dự án</th><th>Thời gian lập QT</th><th>Thẩm tra</th><th>Phê duyệt</th></tr></thead>
+            <tbody>
+              <tr><td>Quan trọng quốc gia & Nhóm A</td><td class="highlight">09 tháng</td><td>04 tháng</td><td>15 ngày</td></tr>
+              <tr><td>Nhóm B</td><td class="highlight">06 tháng</td><td>2,5 tháng</td><td>10 ngày</td></tr>
+              <tr><td>Nhóm C</td><td class="highlight">04 tháng</td><td>02 tháng</td><td>07 ngày</td></tr>
+            </tbody>
+          </table>
+          <div class="section open" style="margin-top:16px">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">Cơ quan chủ trì thẩm tra</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <ul>
+                <li><strong>Sở Tài chính:</strong> Dự án thuộc thẩm quyền UBND cấp tỉnh</li>
+                <li><strong>Phòng/công chức tài chính:</strong> Dự án cấp xã</li>
+                <li><strong>Đơn vị thuộc người phê duyệt:</strong> Dự án khác (Bộ, ngành TW)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="section" style="margin-top:8px">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">Kiểm toán độc lập</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <p><strong>Bắt buộc:</strong> Dự án quan trọng quốc gia và nhóm A (trừ bí mật NN).</p>
+              <p><strong>Miễn:</strong> Nếu Kiểm toán Nhà nước hoặc thanh tra đã kiểm tra đủ nội dung theo Điều 11.</p>
+              <p><strong>Ưu tiên đặc biệt:</strong> Dự án chuyển đổi số quốc gia (NQ 193/2025/QH15) — nếu đã có kết luận kiểm toán/thanh tra, <strong>không cần thẩm tra</strong> trước phê duyệt.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        label: 'Điểm mới nổi bật',
+        content: `
+          <div class="section open">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">🔑 Quyết toán không cần chữ ký nhà thầu</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <p>Khi nhà thầu không hợp tác, sau <strong>03 lần gửi văn bản đề nghị</strong> (mỗi lần cách nhau tối thiểu 10 ngày) và thêm <strong>15 ngày</strong> chờ đợi, chủ đầu tư được:</p>
+              <ul>
+                <li>Tự lập quyết toán A–B dựa trên hồ sơ thực tế</li>
+                <li>Không cần chữ ký và dấu của nhà thầu</li>
+                <li>Nhà thầu chịu toàn bộ tổn thất và phải chấp hành quyết định phê duyệt</li>
+              </ul>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">💰 Định mức chi phí thẩm tra & kiểm toán</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <table class="data-table">
+                <thead><tr><th>Loại chi phí</th><th>Tỷ lệ</th><th>Tối thiểu</th></tr></thead>
+                <tbody>
+                  <tr><td>Kiểm toán độc lập</td><td class="highlight">0,069% – 0,96%</td><td>1 triệu đồng</td></tr>
+                  <tr><td>Thẩm tra & phê duyệt</td><td class="highlight">0,048% – 0,57%</td><td>500.000 đồng</td></tr>
+                  <tr><td>Dự án thiết bị ≥ 50%</td><td>70% định mức trên</td><td>—</td></tr>
+                  <tr><td>Chi phí GPMB/TĐC</td><td>50% định mức trên</td><td>—</td></tr>
+                  <tr><td>Đã kiểm toán/thanh tra</td><td>50% phí thẩm tra</td><td>—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">⏱ Tất toán công nợ trong 6 tháng</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <p>Các cơ quan phải hoàn thành giải quyết công nợ, tất toán tài khoản dự án trong <strong>vòng 6 tháng</strong> kể từ ngày ban hành quyết định phê duyệt quyết toán.</p>
+            </div>
+          </div>
+        `
+      }
+    ]
+  },
+
+  nd206: {
+    color: 'var(--nd206)',
+    code: 'NĐ 206/2026/NĐ-CP',
+    title: 'Quản lý chi phí đầu tư xây dựng',
+    date: '15/06/2026',
+    signer: 'PTT Phạm Gia Túc',
+    effective: '01/07/2026',
+    replaces: 'Các quy định về quản lý chi phí xây dựng cũ',
+    refs: ['nd210','nd193'],
+    tabs: [
+      {
+        label: 'Phạm vi & Đối tượng',
+        content: `
+          <div class="key-points">
+            <div class="key-point" style="border-left-color:var(--nd206)">
+              <div class="key-point-label">Bắt buộc áp dụng</div>
+              <div class="key-point-value">Dự án đầu tư công & PPP</div>
+              <div class="key-point-sub">Và dự án sử dụng chi thường xuyên NSNN</div>
+            </div>
+            <div class="key-point" style="border-left-color:var(--nd206)">
+              <div class="key-point-label">Tham khảo áp dụng</div>
+              <div class="key-point-value">Dự án ngoài phạm vi trên</div>
+              <div class="key-point-sub">Tự chịu trách nhiệm về quyết định của mình</div>
+            </div>
+            <div class="key-point" style="border-left-color:var(--nd206)">
+              <div class="key-point-label">KHÔNG điều chỉnh</div>
+              <div class="key-point-value">Giá hợp đồng & Thanh quyết toán</div>
+              <div class="key-point-sub">Tách riêng sang NĐ 210 và NĐ 193</div>
+            </div>
+          </div>
+          <div class="section open">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">7 nguyên tắc quản lý chi phí đầu tư xây dựng</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <ul>
+                <li>Đảm bảo nguyên tắc tại khoản 1 Điều 73 Luật Xây dựng 2025</li>
+                <li>Chi phí xác định riêng cho từng dự án, công trình, gói thầu</li>
+                <li>Dự án phân chia thành phần: xác định chi phí riêng từng phần</li>
+                <li>Dự án quốc phòng, an ninh: theo quy định riêng của Bộ QP/CA</li>
+                <li>Dự án PPP: kết hợp NĐ này và pháp luật PPP</li>
+                <li>Cập nhật giá/định mức vào CSDL quốc gia về hoạt động XD</li>
+                <li>Quản lý theo phân cấp, phân quyền; nâng cao trách nhiệm chủ đầu tư</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        label: 'Tổng mức đầu tư',
+        content: `
+          <div class="key-points">
+            <div class="key-point" style="border-left-color:var(--nd206)">
+              <div class="key-point-label">Nguyên tắc cốt lõi (Điều 9)</div>
+              <div class="key-point-value">"TMĐT là chi phí TỐI ĐA"</div>
+              <div class="key-point-sub">Chủ đầu tư không được vượt quá con số này</div>
+            </div>
+            <div class="key-point" style="border-left-color:var(--nd206)">
+              <div class="key-point-label">7 khoản mục TMĐT</div>
+              <div class="key-point-value">Bồi thường · XD · Thiết bị · QLDA · Tư vấn · Khác · Dự phòng</div>
+              <div class="key-point-sub">Tương ứng với dự toán trong NĐ này</div>
+            </div>
+          </div>
+          <div class="section open">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">Điều chỉnh TMĐT linh hoạt hơn</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <p>Với dự án phân chia thành phần: nếu điều chỉnh TMĐT một số thành phần nhưng <strong>không vượt TMĐT toàn dự án</strong> và không thay đổi mục tiêu, địa điểm → <strong>không phải điều chỉnh chủ trương đầu tư</strong>.</p>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">Sử dụng giá & định mức nước ngoài</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <p>Dự án có quy mô lớn, kỹ thuật phức tạp, <strong>công nghệ mới chưa phổ biến tại Việt Nam</strong> được phép tham khảo giá, định mức nước ngoài và dữ liệu chi phí công trình tương tự ở nước ngoài.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        label: 'Dự toán & Giá gói thầu',
+        content: `
+          <div class="section open">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">Miễn thẩm định dự toán với EPC (Điều 16)</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <p>Dự án đã lựa chọn nhà thầu <strong>EPC, EC, EP, hoặc nhà thầu thi công</strong> → <strong>không phải thẩm định dự toán xây dựng</strong> tại bước triển khai. Tạo thuận lợi lớn cho dự án trọn gói.</p>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">Phân cấp ban hành định mức</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <table class="data-table">
+                <thead><tr><th>Cấp</th><th>Cơ quan ban hành</th><th>Phạm vi</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td class="highlight">Bộ Xây dựng</td><td>Định mức áp dụng chung cả nước</td></tr>
+                  <tr><td>2</td><td class="highlight">Bộ chuyên ngành</td><td>Chuyên ngành chưa có trong hệ thống BXD</td></tr>
+                  <tr><td>3</td><td class="highlight">UBND cấp tỉnh</td><td>Công tác chưa có định mức ở cấp trên</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">Cơ sở dữ liệu quốc gia</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <p>Toàn bộ TMĐT, dự toán sau khi phê duyệt, hệ thống giá/định mức đều phải cập nhật vào <strong>Hệ thống thông tin, CSDL quốc gia về hoạt động xây dựng</strong>.</p>
+            </div>
+          </div>
+        `
+      }
+    ]
+  },
+
+  nd207: {
+    color: 'var(--nd207)',
+    code: 'NĐ 207/2026/NĐ-CP',
+    title: 'Quản lý chất lượng thi công xây dựng & bảo trì',
+    date: '15/06/2026',
+    signer: 'PTT Phạm Gia Túc',
+    effective: '01/07/2026',
+    replaces: 'NĐ 06/2021/NĐ-CP',
+    refs: ['nd209','nd193','nd210'],
+    tabs: [
+      {
+        label: 'Nhà ở riêng lẻ',
+        content: `
+          <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Điều 10 — Phân loại nhà ở riêng lẻ theo 3 nhóm yêu cầu (hiệu lực 01/7/2026)</p>
+          <table class="data-table">
+            <thead><tr><th>Nhóm</th><th>Tiêu chí</th><th>Yêu cầu</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="highlight">Nhóm 1</td>
+                <td>&lt; 3 tầng, không tầng hầm, &lt; 250m², &lt; 12m</td>
+                <td>Chủ sở hữu được <strong>tự tổ chức thiết kế</strong></td>
+              </tr>
+              <tr>
+                <td class="highlight">Nhóm 2</td>
+                <td>&lt; 7 tầng hoặc 01 tầng hầm (trừ nhóm 1)</td>
+                <td>Phải thuê <strong>tổ chức/cá nhân có chuyên môn</strong></td>
+              </tr>
+              <tr>
+                <td class="highlight">Nhóm 3</td>
+                <td>≥ 7 tầng hoặc ≥ 02 tầng hầm</td>
+                <td>Bắt buộc tuân thủ <strong>tiêu chuẩn PCCC</strong>; giám sát bắt buộc</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        label: 'BIM & Số hóa',
+        content: `
+          <div class="key-points">
+            <div class="key-point" style="border-left-color:var(--nd207)">
+              <div class="key-point-label">Điều 11 — BIM hợp pháp hóa</div>
+              <div class="key-point-value">Mô hình thông tin công trình (BIM)</div>
+              <div class="key-point-sub">Các bên thỏa thuận áp dụng BIM trong thi công, nghiệm thu, bàn giao</div>
+            </div>
+            <div class="key-point" style="border-left-color:var(--nd207)">
+              <div class="key-point-label">Hồ sơ điện tử</div>
+              <div class="key-point-value">Lập hồ sơ số hợp lệ</div>
+              <div class="key-point-sub">Tuân thủ pháp luật về giao dịch điện tử</div>
+            </div>
+            <div class="key-point" style="border-left-color:var(--nd207)">
+              <div class="key-point-label">Điều 12 — Khởi công trực tuyến</div>
+              <div class="key-point-value">Gửi thông báo online</div>
+              <div class="key-point-sub">Cơ quan nhận cập nhật vào CSDL quốc gia</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        label: 'An toàn & Chất lượng',
+        content: `
+          <div class="section open">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">Phân định trách nhiệm EPC & PPP (Điều 5)</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <ul>
+                <li><strong>EPC/chìa khóa trao tay:</strong> Nhà thầu EPC tự giám sát thi công; chủ đầu tư kiểm tra định kỳ hoặc thuê tư vấn độc lập</li>
+                <li><strong>PPP:</strong> Doanh nghiệp dự án thực hiện đầy đủ trách nhiệm của chủ đầu tư</li>
+                <li><strong>Liên danh:</strong> Phân công rõ từng thành viên chịu trách nhiệm phần việc của mình</li>
+              </ul>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">Yêu cầu nhân sự quản lý an toàn</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <p>Người quản lý an toàn thi công phải được <strong>đào tạo về an toàn lao động</strong> hoặc chuyên ngành kỹ thuật xây dựng và đáp ứng pháp luật về ATLĐ. Yêu cầu này áp dụng cho cả phía <strong>nhà thầu và chủ đầu tư</strong>.</p>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">Giám định nguyên nhân sự cố</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <table class="data-table">
+                <thead><tr><th>Thẩm quyền</th><th>Phạm vi</th></tr></thead>
+                <tbody>
+                  <tr><td class="highlight">UBND cấp tỉnh</td><td>Công trình trên địa bàn</td></tr>
+                  <tr><td class="highlight">Bộ chuyên ngành</td><td>Khi được Thủ tướng giao</td></tr>
+                  <tr><td class="highlight">Bộ QP / Công an</td><td>Công trình quốc phòng, an ninh</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      }
+    ]
+  },
+
+  nd209: {
+    color: 'var(--nd209)',
+    code: 'NĐ 209/2026/NĐ-CP',
+    title: 'Quản lý vật liệu xây dựng',
+    date: '15/06/2026',
+    signer: 'PTT Phạm Gia Túc',
+    effective: '01/07/2026',
+    replaces: 'NĐ 09/2021/NĐ-CP',
+    refs: ['nd207','nd206'],
+    tabs: [
+      {
+        label: 'Vật liệu xanh',
+        content: `
+          <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Điều 3 — Lần đầu tiên định nghĩa pháp lý cho các loại vật liệu mới</p>
+          <div class="key-points">
+            <div class="key-point" style="border-left-color:var(--nd209)">
+              <div class="key-point-label">Vật liệu xanh</div>
+              <div class="key-point-value">Tác động môi trường thấp toàn vòng đời</div>
+              <div class="key-point-sub">Tiết kiệm năng lượng, hạn chế phát thải khí nhà kính</div>
+            </div>
+            <div class="key-point" style="border-left-color:var(--nd209)">
+              <div class="key-point-label">Vật liệu thông minh</div>
+              <div class="key-point-value">Phản hồi theo điều kiện môi trường</div>
+              <div class="key-point-sub">Tự điều chỉnh tính chất lý/hóa/cơ học</div>
+            </div>
+            <div class="key-point" style="border-left-color:var(--nd209)">
+              <div class="key-point-label">Vật liệu tái chế</div>
+              <div class="key-point-value">Từ vật liệu hoặc sản phẩm đã qua sử dụng</div>
+              <div class="key-point-sub">Góp phần kinh tế tuần hoàn</div>
+            </div>
+          </div>
+          <div class="section open" style="margin-top:8px">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">Ưu tiên bắt buộc từ 01/07/2027 (Điều 13)</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <p>Chủ đầu tư, cơ quan chuyên môn và người quyết định đầu tư phải <strong>ưu tiên sử dụng</strong>:</p>
+              <ul>
+                <li>Vật liệu xanh, nhẹ, thông minh, thân thiện môi trường</li>
+                <li>Vật liệu tái chế</li>
+                <li>Vật liệu xây dựng tại chỗ</li>
+                <li>Sản phẩm sản xuất/chế tạo trong nước, <strong>tỷ lệ nội địa hóa cao</strong></li>
+              </ul>
+              <p><strong>Lưu ý:</strong> Điều 13 khoản 2 có hiệu lực muộn hơn 1 năm (01/07/2027) để doanh nghiệp có thời gian chuyển đổi.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        label: 'Quản lý chất lượng',
+        content: `
+          <div class="section open">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">Phân loại theo mức độ rủi ro (Điều 14)</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <table class="data-table">
+                <thead><tr><th>Mức rủi ro</th><th>Yêu cầu</th></tr></thead>
+                <tbody>
+                  <tr><td class="highlight">Rủi ro trung bình</td><td>Phải <strong>công bố hợp quy</strong></td></tr>
+                  <tr><td class="highlight">Rủi ro cao (trong nước)</td><td>Phải công bố hợp quy hoặc <strong>đăng ký kiểm tra</strong></td></tr>
+                  <tr><td class="highlight">Rủi ro cao (nhập khẩu)</td><td>Phải đăng ký <strong>kiểm tra nhà nước</strong></td></tr>
+                  <tr><td class="highlight">Chưa có TCVN</td><td>Nhà SX phải xây dựng và công bố <strong>tiêu chuẩn cơ sở</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">Sử dụng chất thải trong sản xuất VLXD (Điều 15)</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <p>Khuyến khích sử dụng chất thải đáp ứng yêu cầu pháp luật làm nguyên liệu sản xuất VLXD nhằm <strong>tiết kiệm tài nguyên, bảo vệ môi trường và thúc đẩy kinh tế tuần hoàn</strong>.</p>
+              <p>Yêu cầu lưu trữ đầy đủ hồ sơ về nguồn gốc, khối lượng, chất lượng, mục đích sử dụng chất thải.</p>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">Amiăng trắng (Điều 11)</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <p>Chỉ cho phép sử dụng <strong>amiăng trắng nhóm serpentine</strong>. Bắt buộc kiểm soát bụi, quan trắc môi trường lao động, khám sức khỏe nghề nghiệp.</p>
+              <p>Khuyến khích cơ sở sản xuất tấm lợp áp dụng công nghệ mới, sử dụng sợi thay thế amiăng.</p>
+            </div>
+          </div>
+        `
+      }
+    ]
+  },
+
+  nd210: {
+    color: 'var(--nd210)',
+    code: 'NĐ 210/2026/NĐ-CP',
+    title: 'Hợp đồng xây dựng',
+    date: '15/06/2026',
+    signer: 'PTT Phạm Gia Túc',
+    effective: '01/07/2026',
+    replaces: 'NĐ 37/2015/NĐ-CP',
+    refs: ['nd206','nd193','nd207'],
+    tabs: [
+      {
+        label: 'Loại hợp đồng',
+        content: `
+          <div class="section open">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">Phân loại theo tính chất (Điều 6)</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <ul>
+                <li>Hợp đồng tư vấn</li>
+                <li>Hợp đồng thi công xây dựng</li>
+                <li>Hợp đồng cung cấp vật tư thiết bị</li>
+                <li>Hợp đồng EP, EC, PC, <strong>EPC</strong></li>
+                <li>Hợp đồng <strong>chìa khóa trao tay</strong></li>
+                <li>Hợp đồng xây dựng khác</li>
+              </ul>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">Hình thức giá hợp đồng — điểm mới quan trọng</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <table class="data-table">
+                <thead><tr><th>Hình thức giá</th><th>Đặc điểm</th></tr></thead>
+                <tbody>
+                  <tr><td>Trọn gói</td><td>Giá cố định, không thay đổi trong suốt HĐ</td></tr>
+                  <tr><td>Đơn giá cố định</td><td>Giá/đơn vị cố định, khối lượng có thể thay đổi</td></tr>
+                  <tr><td>Đơn giá điều chỉnh</td><td>Điều chỉnh theo biến động giá thị trường</td></tr>
+                  <tr><td>Theo thời gian</td><td>Tính theo đơn giá nhân sự và thời gian làm việc</td></tr>
+                  <tr><td class="highlight">Kết quả đầu ra ★ MỚI</td><td>Thanh toán theo chất lượng và số lượng sản phẩm nghiệm thu</td></tr>
+                  <tr><td>Chi phí cộng phí</td><td>Thanh toán chi phí thực tế + phí quản lý</td></tr>
+                  <tr><td>Tỷ lệ phần trăm</td><td>Thường dùng cho HĐ tư vấn</td></tr>
+                  <tr><td>Hỗn hợp</td><td>Kết hợp các hình thức trên</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      {
+        label: 'Tạm ứng & Bảo lãnh',
+        content: `
+          <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Điều 12 — Quy định mức tạm ứng tối thiểu bắt buộc</p>
+          <table class="data-table">
+            <thead><tr><th>Loại hợp đồng</th><th>Quy mô</th><th>Tạm ứng tối thiểu</th></tr></thead>
+            <tbody>
+              <tr><td rowspan="2">Tư vấn</td><td>Trên 10 tỷ đồng</td><td class="highlight">15%</td></tr>
+              <tr><td>Đến 10 tỷ đồng</td><td class="highlight">20%</td></tr>
+              <tr><td rowspan="3">Thi công</td><td>Trên 50 tỷ đồng</td><td class="highlight">10%</td></tr>
+              <tr><td>10–50 tỷ đồng</td><td class="highlight">15%</td></tr>
+              <tr><td>Dưới 10 tỷ đồng</td><td class="highlight">20%</td></tr>
+              <tr><td>Cung cấp VT, EPC, EC, EP, PC, Chìa khóa</td><td>—</td><td class="highlight">10%</td></tr>
+            </tbody>
+          </table>
+          <div class="section open" style="margin-top:16px">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">Quy định về tạm ứng</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <ul>
+                <li>Tạm ứng tối đa: <strong>30%</strong> giá hợp đồng</li>
+                <li>Vượt 30%: phải được <strong>người quyết định đầu tư cho phép</strong></li>
+                <li>Bắt buộc bảo lãnh tạm ứng khi giá trị <strong>> 1 tỷ đồng</strong></li>
+                <li>Phần tạm ứng vượt mức tối thiểu: <strong>không được điều chỉnh giá</strong></li>
+                <li>Thu hồi tạm ứng hết khi thanh toán lũy kế đạt <strong>80% giá HĐ</strong></li>
+              </ul>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">Bảo đảm thực hiện hợp đồng (Điều 13)</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <p>Từ <strong>2% đến 10%</strong> giá hợp đồng. Trường hợp cần cao hơn 10%: thực hiện theo pháp luật đấu thầu.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        label: 'Điểm mới',
+        content: `
+          <div class="section open">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">✅ Hợp đồng điện tử (Điều 4 khoản 8)</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <p>Hợp đồng xây dựng điện tử (ký kết qua phương tiện điện tử) được <strong>chính thức công nhận</strong>. Tuân thủ pháp luật về giao dịch điện tử.</p>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">⚡ Dự án khẩn cấp (Điều 4 khoản 6)</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <p>Chủ đầu tư được tự quyết định giao kết và quản lý hợp đồng (kể cả hợp đồng nguyên tắc, hợp đồng từng phần) để đảm bảo tính kịp thời và linh hoạt.</p>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">⏱ Thời hạn trả lời kiến nghị (Điều 4 khoản 4b)</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <p>Đối với dự án đầu tư công và PPP: bên nhận kiến nghị phải trả lời bằng văn bản trong <strong>không quá 07 ngày làm việc</strong> kể từ ngày nhận.</p>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+              <span class="section-title">🔬 Công nghệ mới trong hợp đồng (Điều 4 khoản 7)</span>
+              <span class="section-toggle">▼</span>
+            </div>
+            <div class="section-body">
+              <p>Dự án đầu tư công áp dụng công nghệ mới, vật liệu mới chưa có TCVN: phần chi phí tương ứng thực hiện theo pháp luật về <strong>hợp đồng khoa học công nghệ và đổi mới sáng tạo</strong>.</p>
+            </div>
+          </div>
+        `
+      }
+    ]
+  }
+};
+
+const REFS_LABEL = {
+  nd193: 'NĐ 193 — Quyết toán',
+  nd206: 'NĐ 206 — Chi phí',
+  nd207: 'NĐ 207 — Chất lượng',
+  nd209: 'NĐ 209 — Vật liệu',
+  nd210: 'NĐ 210 — Hợp đồng',
+};
+
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'"+name+"'")) b.classList.add('active');
+  });
+}
+
+function showDetail(ndKey) {
+  const d = DECREES[ndKey];
+  if (!d) return;
+
+  // Build header
+  const header = document.getElementById('detail-header');
+  header.innerHTML = `
+    <button class="back-btn" onclick="history.back()">← Quay lại</button>
+    <div class="detail-title-row">
+      <div class="detail-nd-badge" style="background:${d.color}">${d.code}</div>
+      <div class="detail-title">${d.title}</div>
+    </div>
+    <div class="detail-meta">
+      <div class="meta-item">📅 Ban hành: <strong>${d.date}</strong></div>
+      <div class="meta-item">✍️ Ký: <strong>${d.signer}</strong></div>
+      <div class="meta-item">⚡ Hiệu lực: <strong>${d.effective}</strong></div>
+      <div class="meta-item">🔄 Thay thế: <strong>${d.replaces}</strong></div>
+    </div>
+    <div class="refs-section">
+      <div class="refs-title">Liên kết các nghị định</div>
+      <div class="refs-grid">
+        ${d.refs.map(r => `
+          <button class="ref-chip" onclick="showDetail('${r}')" style="background:var(--${r});border-color:var(--${r})">
+            ${REFS_LABEL[r]} <span class="ref-arrow">→</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  // Build tabs
+  const tabs = document.getElementById('detail-tabs');
+  const contents = document.getElementById('detail-contents');
+  tabs.innerHTML = '';
+  contents.innerHTML = '';
+
+  d.tabs.forEach((tab, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (i === 0 ? ' active' : '');
+    btn.textContent = tab.label;
+    btn.style.setProperty('--accent', d.color);
+    btn.onclick = () => {
+      tabs.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      contents.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      contents.children[i].classList.add('active');
+    };
+    tabs.appendChild(btn);
+
+    const content = document.createElement('div');
+    content.className = 'tab-content' + (i === 0 ? ' active' : '');
+    content.style.setProperty('--accent', d.color);
+    content.innerHTML = tab.content;
+    contents.appendChild(content);
+  });
+
+  // Show detail view
+  showView('detail');
+  // Add back button logic
+  document.querySelector('.back-btn').onclick = () => {
+    history.length > 1 ? history.back() : showView('overview');
+  };
+  window.scrollTo(0, 0);
+}
+
+function toggleSection(header) {
+  header.parentElement.classList.toggle('open');
+}
+
+// Override history.back for SPA
+window.addEventListener('popstate', () => showView('overview'));
+</script>
+</body>
+</html>
